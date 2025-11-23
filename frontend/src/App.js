@@ -11,10 +11,10 @@ const Navigation = () => {
   const location = useLocation();
   
   const navItems = [
-    { path: '/', label: 'Hill Climbing', icon: Mountain, color: 'from-purple-600 to-blue-600' },
-    { path: '/csp-backtracking', label: 'CSP Backtracking', icon: GitBranch, color: 'from-green-600 to-teal-600' },
-    { path: '/csp-enhanced', label: 'Enhanced CSP', icon: Zap, color: 'from-violet-600 to-fuchsia-600' },
-    { path: '/comparison', label: 'Comparison', icon: Trophy, color: 'from-orange-600 to-pink-600' },
+    { path: '/', label: 'Hill Climbing', icon: Mountain, color: 'from-indigo-600 via-purple-600 to-pink-600' },
+    { path: '/csp-backtracking', label: 'CSP Backtracking', icon: GitBranch, color: 'from-emerald-600 via-teal-600 to-cyan-600' },
+    { path: '/csp-enhanced', label: 'Enhanced CSP', icon: Zap, color: 'from-violet-600 via-fuchsia-600 to-rose-600' },
+    { path: '/comparison', label: 'Comparison', icon: Trophy, color: 'from-amber-600 via-orange-600 to-red-600' },
   ];
 
   return (
