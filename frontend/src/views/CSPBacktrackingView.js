@@ -44,22 +44,22 @@ const CSPBacktrackingView = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-green-50 via-teal-50 to-blue-50 p-4 md:p-8" data-testid="csp-backtracking-view">
+    <div className="min-h-screen bg-gradient-to-br from-emerald-100 via-teal-100 to-cyan-100 p-4 md:p-8" data-testid="csp-backtracking-view">
       <div className="max-w-7xl mx-auto space-y-6">
         {/* Header */}
         <div className="text-center space-y-2">
-          <h1 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-green-600 to-teal-600 bg-clip-text text-transparent">
-            CSP Backtracking Solver
+          <h1 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-emerald-600 via-teal-600 to-cyan-600 bg-clip-text text-transparent">
+            🌲 CSP Backtracking Solver
           </h1>
-          <p className="text-gray-600 max-w-2xl mx-auto">
+          <p className="text-gray-700 max-w-2xl mx-auto font-medium">
             Systematic search using constraint satisfaction and backtracking.
           </p>
         </div>
 
         {/* Info Banner */}
-        <div className="bg-green-50 border border-green-200 rounded-xl p-4 flex items-start gap-3">
-          <Info className="w-5 h-5 text-green-600 mt-0.5 flex-shrink-0" />
-          <div className="text-sm text-green-800">
+        <div className="bg-gradient-to-r from-emerald-50 to-teal-50 border-2 border-emerald-300 rounded-xl p-4 flex items-start gap-3 shadow-md">
+          <Info className="w-5 h-5 text-emerald-600 mt-0.5 flex-shrink-0" />
+          <div className="text-sm text-emerald-900">
             <strong>How it works:</strong> Places queens column by column, checking constraints. 
             If a placement violates constraints, it backtracks and tries a different position.
           </div>
@@ -80,12 +80,12 @@ const CSPBacktrackingView = () => {
             />
 
             {result && (
-              <div className="bg-white rounded-xl p-6 shadow-lg">
-                <h3 className="text-lg font-semibold mb-3 text-gray-800">Algorithm Stats</h3>
+              <div className="bg-white rounded-xl p-6 shadow-lg border-2 border-emerald-200">
+                <h3 className="text-lg font-semibold mb-3 text-emerald-900">Algorithm Stats</h3>
                 <div className="space-y-2 text-sm">
                   <div className="flex justify-between">
                     <span className="text-gray-600">Method:</span>
-                    <span className="font-semibold">{result.method}</span>
+                    <span className="font-semibold text-emerald-600">{result.method}</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-gray-600">History Steps:</span>
@@ -110,8 +110,8 @@ const CSPBacktrackingView = () => {
             {isLoading && (
               <div className="flex items-center justify-center py-12">
                 <div className="text-center space-y-4">
-                  <Loader2 className="w-12 h-12 animate-spin text-green-600 mx-auto" />
-                  <p className="text-gray-600">Solving puzzle...</p>
+                  <Loader2 className="w-12 h-12 animate-spin text-emerald-600 mx-auto" />
+                  <p className="text-gray-700 font-medium">Solving puzzle...</p>
                 </div>
               </div>
             )}
@@ -127,10 +127,10 @@ const CSPBacktrackingView = () => {
 
             {/* Empty State */}
             {!isLoading && !currentState && (
-              <div className="bg-white rounded-xl p-12 text-center shadow-lg">
+              <div className="bg-white rounded-xl p-12 text-center shadow-lg border-2 border-emerald-200">
                 <div className="text-gray-400 mb-4">
                   <div className="text-6xl mb-4">♛</div>
-                  <p className="text-lg">No puzzle loaded</p>
+                  <p className="text-lg text-gray-600">No puzzle loaded</p>
                   <p className="text-sm mt-2">Click "Solve" to start solving with CSP Backtracking</p>
                 </div>
               </div>

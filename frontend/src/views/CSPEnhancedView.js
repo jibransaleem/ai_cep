@@ -44,25 +44,25 @@ const CSPEnhancedView = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-violet-50 via-purple-50 to-fuchsia-50 p-4 md:p-8" data-testid="csp-enhanced-view">
+    <div className="min-h-screen bg-gradient-to-br from-violet-100 via-fuchsia-100 to-rose-100 p-4 md:p-8" data-testid="csp-enhanced-view">
       <div className="max-w-7xl mx-auto space-y-6">
         {/* Header */}
         <div className="text-center space-y-2">
-          <div className="flex items-center justify-center gap-2">
-            <h1 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-violet-600 to-fuchsia-600 bg-clip-text text-transparent">
-              Enhanced CSP Solver
+          <div className="flex items-center justify-center gap-3">
+            <h1 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-violet-600 via-fuchsia-600 to-rose-600 bg-clip-text text-transparent">
+              ⚡ Enhanced CSP Solver
             </h1>
-            <Zap className="w-8 h-8 text-yellow-500" />
+            <Zap className="w-10 h-10 text-amber-500 animate-pulse" />
           </div>
-          <p className="text-gray-600 max-w-2xl mx-auto">
+          <p className="text-gray-700 max-w-2xl mx-auto font-medium">
             Advanced CSP with Forward Checking and MRV heuristic for optimal performance.
           </p>
         </div>
 
         {/* Info Banner */}
-        <div className="bg-violet-50 border border-violet-200 rounded-xl p-4 flex items-start gap-3">
+        <div className="bg-gradient-to-r from-violet-50 to-fuchsia-50 border-2 border-violet-300 rounded-xl p-4 flex items-start gap-3 shadow-md">
           <Info className="w-5 h-5 text-violet-600 mt-0.5 flex-shrink-0" />
-          <div className="text-sm text-violet-800">
+          <div className="text-sm text-violet-900">
             <strong>How it works:</strong> Uses Forward Checking to prune the search space early and 
             Minimum Remaining Values (MRV) heuristic to choose the most constrained variable first, 
             resulting in significantly fewer iterations.
@@ -84,12 +84,12 @@ const CSPEnhancedView = () => {
             />
 
             {result && (
-              <div className="bg-white rounded-xl p-6 shadow-lg">
-                <h3 className="text-lg font-semibold mb-3 text-gray-800">Algorithm Stats</h3>
+              <div className="bg-white rounded-xl p-6 shadow-lg border-2 border-violet-200">
+                <h3 className="text-lg font-semibold mb-3 text-violet-900">Algorithm Stats</h3>
                 <div className="space-y-2 text-sm">
                   <div className="flex justify-between">
                     <span className="text-gray-600">Method:</span>
-                    <span className="font-semibold">{result.method}</span>
+                    <span className="font-semibold text-violet-600">{result.method}</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-gray-600">History Steps:</span>
@@ -116,7 +116,7 @@ const CSPEnhancedView = () => {
               <div className="flex items-center justify-center py-12">
                 <div className="text-center space-y-4">
                   <Loader2 className="w-12 h-12 animate-spin text-violet-600 mx-auto" />
-                  <p className="text-gray-600">Solving puzzle with enhanced algorithm...</p>
+                  <p className="text-gray-700 font-medium">Solving puzzle with enhanced algorithm...</p>
                 </div>
               </div>
             )}
@@ -132,10 +132,10 @@ const CSPEnhancedView = () => {
 
             {/* Empty State */}
             {!isLoading && !currentState && (
-              <div className="bg-white rounded-xl p-12 text-center shadow-lg">
+              <div className="bg-white rounded-xl p-12 text-center shadow-lg border-2 border-violet-200">
                 <div className="text-gray-400 mb-4">
                   <div className="text-6xl mb-4">♛</div>
-                  <p className="text-lg">No puzzle loaded</p>
+                  <p className="text-lg text-gray-600">No puzzle loaded</p>
                   <p className="text-sm mt-2">Click "Solve" to start solving with Enhanced CSP</p>
                 </div>
               </div>

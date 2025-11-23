@@ -60,22 +60,22 @@ const HillClimbingView = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-blue-50 to-pink-50 p-4 md:p-8" data-testid="hill-climbing-view">
+    <div className="min-h-screen bg-gradient-to-br from-indigo-100 via-purple-100 to-pink-100 p-4 md:p-8" data-testid="hill-climbing-view">
       <div className="max-w-7xl mx-auto space-y-6">
         {/* Header */}
         <div className="text-center space-y-2">
-          <h1 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">
-            Hill Climbing Solver
+          <h1 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">
+            🏔️ Hill Climbing Solver
           </h1>
-          <p className="text-gray-600 max-w-2xl mx-auto">
+          <p className="text-gray-700 max-w-2xl mx-auto font-medium">
             Iterative improvement with random restart. Explores neighbors and always moves to better states.
           </p>
         </div>
 
         {/* Info Banner */}
-        <div className="bg-blue-50 border border-blue-200 rounded-xl p-4 flex items-start gap-3">
-          <Info className="w-5 h-5 text-blue-600 mt-0.5 flex-shrink-0" />
-          <div className="text-sm text-blue-800">
+        <div className="bg-gradient-to-r from-indigo-50 to-purple-50 border-2 border-indigo-300 rounded-xl p-4 flex items-start gap-3 shadow-md">
+          <Info className="w-5 h-5 text-indigo-600 mt-0.5 flex-shrink-0" />
+          <div className="text-sm text-indigo-900">
             <strong>How it works:</strong> Starts with a random configuration, evaluates all neighbors, 
             and moves to the best neighbor. If stuck in local maximum, restarts with a new random state.
           </div>
@@ -95,12 +95,12 @@ const HillClimbingView = () => {
             />
 
             {result && (
-              <div className="bg-white rounded-xl p-6 shadow-lg">
-                <h3 className="text-lg font-semibold mb-3 text-gray-800">Algorithm Stats</h3>
+              <div className="bg-white rounded-xl p-6 shadow-lg border-2 border-indigo-200">
+                <h3 className="text-lg font-semibold mb-3 text-indigo-900">Algorithm Stats</h3>
                 <div className="space-y-2 text-sm">
                   <div className="flex justify-between">
                     <span className="text-gray-600">Method:</span>
-                    <span className="font-semibold">{result.method}</span>
+                    <span className="font-semibold text-indigo-600">{result.method}</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-gray-600">History Steps:</span>
@@ -109,7 +109,7 @@ const HillClimbingView = () => {
                   {result.initial_state && (
                     <div className="mt-3 pt-3 border-t">
                       <div className="text-gray-600 mb-1">Initial State:</div>
-                      <div className="font-mono text-xs bg-gray-100 p-2 rounded">
+                      <div className="font-mono text-xs bg-indigo-50 p-2 rounded border border-indigo-200">
                         [{result.initial_state.join(', ')}]
                       </div>
                     </div>
@@ -128,8 +128,8 @@ const HillClimbingView = () => {
             {isLoading && (
               <div className="flex items-center justify-center py-12">
                 <div className="text-center space-y-4">
-                  <Loader2 className="w-12 h-12 animate-spin text-purple-600 mx-auto" />
-                  <p className="text-gray-600">Solving puzzle...</p>
+                  <Loader2 className="w-12 h-12 animate-spin text-indigo-600 mx-auto" />
+                  <p className="text-gray-700 font-medium">Solving puzzle...</p>
                 </div>
               </div>
             )}
@@ -145,10 +145,10 @@ const HillClimbingView = () => {
 
             {/* Empty State */}
             {!isLoading && !currentState && (
-              <div className="bg-white rounded-xl p-12 text-center shadow-lg">
+              <div className="bg-white rounded-xl p-12 text-center shadow-lg border-2 border-indigo-200">
                 <div className="text-gray-400 mb-4">
                   <div className="text-6xl mb-4">♛</div>
-                  <p className="text-lg">No puzzle loaded</p>
+                  <p className="text-lg text-gray-600">No puzzle loaded</p>
                   <p className="text-sm mt-2">Click "Random" to generate a puzzle or "Solve" to start with a random state</p>
                 </div>
               </div>
