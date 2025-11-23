@@ -25,7 +25,7 @@ class EightQueens:
     
     def generate_random_state(self) -> List[int]:
         """Generate random initial state."""
-        return list(np.random.randint(0, self.n, self.n))
+        return [int(x) for x in np.random.randint(0, self.n, self.n)]
     
     def is_solution(self, state: List[int]) -> bool:
         """Check if state is a solution."""
