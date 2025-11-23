@@ -243,36 +243,39 @@ const ComparisonView = () => {
             </div>
 
             {/* Comparison Table */}
-            <div className="bg-white rounded-xl shadow-lg overflow-hidden">
+            <div className="bg-white rounded-xl shadow-lg overflow-hidden border-2 border-amber-200">
+              <div className="bg-gradient-to-r from-amber-100 via-orange-100 to-red-100 px-6 py-4 border-b-2 border-amber-200">
+                <h3 className="text-xl font-bold text-gray-800">📊 Detailed Comparison Table</h3>
+              </div>
               <div className="overflow-x-auto">
                 <table className="w-full" data-testid="comparison-table">
-                  <thead className="bg-gradient-to-r from-orange-100 to-pink-100">
+                  <thead className="bg-gradient-to-r from-amber-50 to-orange-50">
                     <tr>
-                      <th className="px-6 py-4 text-left text-sm font-semibold text-gray-700">Algorithm</th>
-                      <th className="px-6 py-4 text-center text-sm font-semibold text-gray-700">Success</th>
-                      <th className="px-6 py-4 text-center text-sm font-semibold text-gray-700">Iterations</th>
-                      <th className="px-6 py-4 text-center text-sm font-semibold text-gray-700">Runtime (ms)</th>
-                      <th className="px-6 py-4 text-center text-sm font-semibold text-gray-700">Restarts</th>
+                      <th className="px-6 py-4 text-left text-sm font-bold text-gray-800">Algorithm</th>
+                      <th className="px-6 py-4 text-center text-sm font-bold text-gray-800">Success</th>
+                      <th className="px-6 py-4 text-center text-sm font-bold text-gray-800">Iterations</th>
+                      <th className="px-6 py-4 text-center text-sm font-bold text-gray-800">Runtime (ms)</th>
+                      <th className="px-6 py-4 text-center text-sm font-bold text-gray-800">Restarts</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-gray-200">
                     {Object.entries(results.results).map(([method, result]) => (
-                      <tr key={method} className="hover:bg-gray-50 transition-colors">
-                        <td className="px-6 py-4 font-medium text-gray-900">{method}</td>
+                      <tr key={method} className="hover:bg-amber-50 transition-colors">
+                        <td className="px-6 py-4 font-bold text-gray-900">{method}</td>
                         <td className="px-6 py-4 text-center">
-                          <span className={`inline-flex items-center px-3 py-1 rounded-full text-sm font-semibold ${
-                            result.success ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'
+                          <span className={`inline-flex items-center px-3 py-1 rounded-full text-sm font-bold shadow-sm ${
+                            result.success ? 'bg-green-100 text-green-700 border-2 border-green-300' : 'bg-red-100 text-red-700 border-2 border-red-300'
                           }`}>
                             {result.success ? '✓' : '✗'}
                           </span>
                         </td>
-                        <td className="px-6 py-4 text-center text-gray-900">
+                        <td className="px-6 py-4 text-center font-semibold text-gray-900">
                           {result.iterations.toLocaleString()}
                         </td>
-                        <td className="px-6 py-4 text-center text-gray-900">
+                        <td className="px-6 py-4 text-center font-semibold text-gray-900">
                           {(result.runtime * 1000).toFixed(2)}
                         </td>
-                        <td className="px-6 py-4 text-center text-gray-900">
+                        <td className="px-6 py-4 text-center font-semibold text-gray-900">
                           {result.restarts !== undefined ? result.restarts : '-'}
                         </td>
                       </tr>
