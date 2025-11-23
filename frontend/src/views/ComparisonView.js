@@ -45,25 +45,25 @@ const ComparisonView = () => {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-orange-50 via-yellow-50 to-pink-50 p-4 md:p-8" data-testid="comparison-view">
+    <div className="min-h-screen bg-gradient-to-br from-amber-100 via-orange-100 to-red-100 p-4 md:p-8" data-testid="comparison-view">
       <div className="max-w-7xl mx-auto space-y-6">
         {/* Header */}
         <div className="text-center space-y-2">
-          <div className="flex items-center justify-center gap-2">
-            <Trophy className="w-10 h-10 text-yellow-500" />
-            <h1 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-orange-600 to-pink-600 bg-clip-text text-transparent">
-              Algorithm Comparison
+          <div className="flex items-center justify-center gap-3">
+            <Trophy className="w-12 h-12 text-amber-500 animate-bounce" />
+            <h1 className="text-4xl md:text-5xl font-bold bg-gradient-to-r from-amber-600 via-orange-600 to-red-600 bg-clip-text text-transparent">
+              🏆 Algorithm Comparison
             </h1>
           </div>
-          <p className="text-gray-600 max-w-2xl mx-auto">
+          <p className="text-gray-700 max-w-2xl mx-auto font-medium">
             Compare all three algorithms side-by-side with the same puzzle configuration.
           </p>
         </div>
 
         {/* Info Banner */}
-        <div className="bg-orange-50 border border-orange-200 rounded-xl p-4 flex items-start gap-3">
-          <Info className="w-5 h-5 text-orange-600 mt-0.5 flex-shrink-0" />
-          <div className="text-sm text-orange-800">
+        <div className="bg-gradient-to-r from-amber-50 to-orange-50 border-2 border-amber-300 rounded-xl p-4 flex items-start gap-3 shadow-md">
+          <Info className="w-5 h-5 text-amber-700 mt-0.5 flex-shrink-0" />
+          <div className="text-sm text-amber-900">
             Run all three algorithms simultaneously to see which performs best in terms of speed, 
             efficiency, and success rate for the same initial conditions.
           </div>
