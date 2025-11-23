@@ -70,7 +70,7 @@ const ComparisonView = () => {
         </div>
 
         {/* Controls */}
-        <div className="bg-white rounded-xl p-6 shadow-lg">
+        <div className="bg-white rounded-xl p-6 shadow-lg border-2 border-amber-200">
           <div className="flex flex-col md:flex-row items-center gap-4">
             <div className="flex-1">
               <label className="block text-sm font-medium text-gray-700 mb-2">
@@ -84,7 +84,7 @@ const ComparisonView = () => {
                 onChange={(e) => setBoardSize(parseInt(e.target.value))}
                 disabled={isLoading}
                 data-testid="comparison-board-size"
-                className="w-full h-2 bg-gradient-to-r from-orange-200 to-pink-200 rounded-lg appearance-none cursor-pointer disabled:opacity-50"
+                className="w-full h-2 bg-gradient-to-r from-amber-200 to-orange-200 rounded-lg appearance-none cursor-pointer disabled:opacity-50"
               />
             </div>
             
@@ -93,7 +93,7 @@ const ComparisonView = () => {
                 onClick={handleCompare}
                 disabled={isLoading}
                 data-testid="compare-button"
-                className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-orange-600 to-pink-600 text-white rounded-lg hover:from-orange-700 hover:to-pink-700 disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-md hover:shadow-lg"
+                className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-amber-600 to-orange-600 text-white rounded-lg hover:from-amber-700 hover:to-orange-700 disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-md hover:shadow-lg font-semibold"
               >
                 {isLoading ? (
                   <>
@@ -113,7 +113,7 @@ const ComparisonView = () => {
                   onClick={handleReset}
                   disabled={isLoading}
                   data-testid="comparison-reset-button"
-                  className="px-6 py-3 bg-gray-600 text-white rounded-lg hover:bg-gray-700 transition-all shadow-md"
+                  className="px-6 py-3 bg-gray-600 text-white rounded-lg hover:bg-gray-700 transition-all shadow-md font-semibold"
                 >
                   Reset
                 </button>
