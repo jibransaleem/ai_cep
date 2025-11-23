@@ -22,9 +22,9 @@ const Navigation = () => {
       <div className="max-w-7xl mx-auto px-4">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <Link to="/" className="flex items-center gap-2 font-bold text-xl">
-            <Crown className="w-8 h-8 text-purple-600" />
-            <span className="bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">
+          <Link to="/" className="flex items-center gap-2 font-bold text-xl hover:scale-105 transition-transform">
+            <Crown className="w-8 h-8 text-indigo-600" />
+            <span className="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 bg-clip-text text-transparent">
               8-Queens Solver
             </span>
           </Link>
