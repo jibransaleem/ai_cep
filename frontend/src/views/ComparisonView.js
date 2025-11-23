@@ -33,15 +33,15 @@ const ComparisonView = () => {
   };
 
   const getMethodColor = (method) => {
-    if (method.includes('Hill')) return 'from-purple-600 to-blue-600';
-    if (method.includes('Enhanced')) return 'from-violet-600 to-fuchsia-600';
-    return 'from-green-600 to-teal-600';
+    if (method.includes('Hill')) return 'from-indigo-600 via-purple-600 to-pink-600';
+    if (method.includes('Enhanced')) return 'from-violet-600 via-fuchsia-600 to-rose-600';
+    return 'from-emerald-600 via-teal-600 to-cyan-600';
   };
 
   const getMethodBgColor = (method) => {
-    if (method.includes('Hill')) return 'bg-purple-50 border-purple-200';
-    if (method.includes('Enhanced')) return 'bg-violet-50 border-violet-200';
-    return 'bg-green-50 border-green-200';
+    if (method.includes('Hill')) return 'bg-gradient-to-br from-indigo-50 to-purple-50 border-2 border-indigo-200';
+    if (method.includes('Enhanced')) return 'bg-gradient-to-br from-violet-50 to-fuchsia-50 border-2 border-violet-200';
+    return 'bg-gradient-to-br from-emerald-50 to-teal-50 border-2 border-emerald-200';
   };
 
   return (
