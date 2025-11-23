@@ -85,6 +85,54 @@ async def get_status_checks():
     
     return status_checks
 
+# 8-Queens Endpoints
+@api_router.post("/solve/hill-climbing")
+async def solve_hill_climbing(request: SolveRequest):
+    """Solve using Hill Climbing with Random Restart."""
+    solver = HillClimbingSolver(
+        n=request.board_size,
+        max_restarts=request.max_restarts,
+        max_iterations=request.max_iterations
+    )
+    result = solver.solve(request.initial_state)
+    return result
+
+@api_router.post("/solve/csp-backtracking")
+async def solve_csp_backtracking(request: SolveRequest):
+    """Solve using CSP Backtracking."""
+    solver = CSPBacktrackingSolver(n=request.board_size)
+    result = solver.solve(request.initial_state)
+    return result
+
+@api_router.post("/solve/csp-enhanced")
+async def solve_csp_enhanced(request: SolveRequest):
+    """Solve using Enhanced CSP (Forward Checking + MRV)."""
+    solver = CSPEnhancedSolver(n=request.board_size)
+    result = solver.solve(request.initial_state)
+    return result
+
+@api_router.post("/solve/compare")
+async def solve_compare(request: CompareRequest):
+    """Compare all three algorithms."""
+    result = compare_algorithms(
+        board_size=request.board_size,
+        max_restarts=request.max_restarts,
+        initial_state=request.initial_state
+    )
+    return result
+
+@api_router.get("/generate-random-state/{board_size}")
+async def generate_random_state(board_size: int = 8):
+    """Generate a random initial state."""
+    solver = EightQueens(n=board_size)
+    state = solver.generate_random_state()
+    attacks = solver.count_attacks(state)
+    return {
+        "state": state,
+        "attacks": attacks,
+        "board_size": board_size
+    }
+
 # Include the router in the main app
 app.include_router(api_router)
 
