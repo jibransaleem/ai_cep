@@ -138,35 +138,35 @@ const ComparisonView = () => {
           <div className="space-y-6">
             {/* Summary Cards */}
             <div className="grid md:grid-cols-3 gap-4">
-              <div className="bg-gradient-to-br from-yellow-400 to-orange-500 rounded-xl p-6 text-white shadow-xl">
+              <div className="bg-gradient-to-br from-amber-400 via-orange-500 to-red-500 rounded-xl p-6 text-white shadow-2xl hover:scale-105 transition-transform border-2 border-amber-300">
                 <div className="flex items-center gap-2 mb-2">
-                  <Clock className="w-5 h-5" />
-                  <span className="text-sm font-medium opacity-90">Fastest Method</span>
+                  <Clock className="w-6 h-6" />
+                  <span className="text-sm font-bold opacity-95">⚡ Fastest Method</span>
                 </div>
-                <div className="text-2xl font-bold">{results.summary.fastest_method}</div>
-                <div className="text-sm opacity-90 mt-1">
+                <div className="text-3xl font-bold drop-shadow-lg">{results.summary.fastest_method}</div>
+                <div className="text-sm font-semibold opacity-95 mt-1">
                   {(results.summary.fastest_time * 1000).toFixed(2)}ms
                 </div>
               </div>
 
-              <div className="bg-gradient-to-br from-blue-400 to-purple-500 rounded-xl p-6 text-white shadow-xl">
+              <div className="bg-gradient-to-br from-indigo-400 via-purple-500 to-pink-500 rounded-xl p-6 text-white shadow-2xl hover:scale-105 transition-transform border-2 border-indigo-300">
                 <div className="flex items-center gap-2 mb-2">
-                  <Target className="w-5 h-5" />
-                  <span className="text-sm font-medium opacity-90">Most Efficient</span>
+                  <Target className="w-6 h-6" />
+                  <span className="text-sm font-bold opacity-95">🎯 Most Efficient</span>
                 </div>
-                <div className="text-2xl font-bold">{results.summary.most_efficient_method}</div>
-                <div className="text-sm opacity-90 mt-1">
+                <div className="text-3xl font-bold drop-shadow-lg">{results.summary.most_efficient_method}</div>
+                <div className="text-sm font-semibold opacity-95 mt-1">
                   {results.summary.most_efficient_iterations.toLocaleString()} iterations
                 </div>
               </div>
 
-              <div className="bg-gradient-to-br from-green-400 to-teal-500 rounded-xl p-6 text-white shadow-xl">
+              <div className="bg-gradient-to-br from-emerald-400 via-teal-500 to-cyan-500 rounded-xl p-6 text-white shadow-2xl hover:scale-105 transition-transform border-2 border-emerald-300">
                 <div className="flex items-center gap-2 mb-2">
-                  <Trophy className="w-5 h-5" />
-                  <span className="text-sm font-medium opacity-90">Success Rate</span>
+                  <Trophy className="w-6 h-6" />
+                  <span className="text-sm font-bold opacity-95">✓ Success Rate</span>
                 </div>
-                <div className="text-2xl font-bold">{results.summary.success_rate}</div>
-                <div className="text-sm opacity-90 mt-1">
+                <div className="text-3xl font-bold drop-shadow-lg">{results.summary.success_rate}</div>
+                <div className="text-sm font-semibold opacity-95 mt-1">
                   {((parseInt(results.summary.success_rate.split('/')[0]) / 3) * 100).toFixed(0)}% success
                 </div>
               </div>
