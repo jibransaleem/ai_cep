@@ -44,6 +44,18 @@ class StatusCheck(BaseModel):
 class StatusCheckCreate(BaseModel):
     client_name: str
 
+# 8-Queens Models
+class SolveRequest(BaseModel):
+    board_size: int = Field(default=8, ge=4, le=12)
+    initial_state: Optional[List[int]] = None
+    max_restarts: int = Field(default=50, ge=1, le=200)
+    max_iterations: int = Field(default=500, ge=100, le=2000)
+
+class CompareRequest(BaseModel):
+    board_size: int = Field(default=8, ge=4, le=12)
+    initial_state: Optional[List[int]] = None
+    max_restarts: int = Field(default=50, ge=1, le=200)
+
 # Add your routes to the router instead of directly to app
 @api_router.get("/")
 async def root():
